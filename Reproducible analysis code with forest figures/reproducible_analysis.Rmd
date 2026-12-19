@@ -16,7 +16,10 @@ library(metafor)
 library(meta)
 library(ggplot2)
 library(dplyr)
-dat <- read_excel("data/Study_data.xlsx")
+dat <- read_excel("data/Study_data.xlsx")%>%
+  filter(type=='rr')
+
+
 ```
 
 
@@ -45,14 +48,14 @@ data$se<-(data$upper-data$lower)/1.96/2
 res <- rma(yi = data$effect, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and weight-z")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and weight-z")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,  xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and weight-z TF")  
+funnel(tf_result,  xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and weight-z TF")  
 
 #weight-smd
 data1 <- filter(dat,exposure_window=='pre',exposure=='pm25',outcome=='weight')
@@ -62,14 +65,14 @@ data$se<-(data$upper_smd-data$lower_smd)/1.96/2
 res <- rma(yi = data$effect_smd, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and weight SMD")
+funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and weight SMD")
 #egger
 egger_test <- regtest(data$effect_smd, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,  xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and weight SMD TF")  
+funnel(tf_result,  xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and weight SMD TF")  
 
 #BMI
 data <- filter(dat,exposure_window=='pre',exposure=='pm25',outcome=='bmi')
@@ -77,14 +80,14 @@ data$se<-(data$upper-data$lower)/1.96/2
 res <- rma(yi = data$effect, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and bmi")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and bmi")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and bmi TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and bmi TF")  
 
 #BMI-Z
 data <- filter(dat,exposure_window=='pre',exposure=='pm25',outcome=='bmi_z')
@@ -92,14 +95,14 @@ data$se<-(data$upper-data$lower)/1.96/2
 res <- rma(yi = data$effect, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and bmi-z")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and bmi-z")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "pm2.5 and bmi-z TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and bmi-z TF")  
 
 
 
@@ -111,14 +114,14 @@ data$se<-(data$upper_smd-data$lower_smd)/1.96/2
 res <- rma(yi = data$effect_smd, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and BMI SMD")
+funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and BMI SMD")
 #egger
 egger_test <- regtest(data$effect_smd, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and BMI SMD TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM2.5 and BMI SMD TF")  
 
 ##pm10~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #weight
@@ -141,14 +144,14 @@ data$se<-(data$upper_smd-data$lower_smd)/1.96/2
 res <- rma(yi = data$effect_smd, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM10 and weight SMD")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM10 and weight SMD")
 #egger
 egger_test <- regtest(data$effect_smd, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "PM10 and weight SMD TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal PM10 and weight SMD TF")  
 
 #BMI
 data <- filter(dat,exposure_window=='pre',exposure=='pm10',outcome=='bmi')
@@ -192,14 +195,14 @@ res <- rma(yi = data$effect_smd, sei=data$se, method = "REML")
 summary(res); forest(res)
 
 #Funnel
-funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "no2 and weight SMD")
+funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal NO2 and weight SMD")
 #egger
 egger_test <- regtest(data$effect_smd, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "no2 and weight SMD TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal NO2 and weight SMD TF")  
 
 #bmi
 data <- filter(dat,exposure_window=='pre',exposure=='no2',outcome=='bmi')
@@ -216,14 +219,14 @@ summary(res); forest(res)
 
 
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "NO2 and bmi-z")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal NO2 and BMI-z")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "no2 and bmi-z TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal NO2 and BMI-z TF")  
 
 
 #O3~~~~~~~~~~~~
@@ -241,14 +244,14 @@ data$se<-(data$upper_smd-data$lower_smd)/1.96/2
 res <- rma(yi = data$effect_smd, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "o3 and weight SMD")
+funnel(data$effect_smd, data$se, xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal O3 and weight SMD")
 #egger
 egger_test <- regtest(data$effect_smd, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "o3 and weight SMD TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Prenatal O3 and weight SMD TF")  
 
 #bmi-z
 data <- filter(dat,exposure_window=='pre',exposure=='o3',outcome=='bmi_z')
@@ -282,14 +285,14 @@ data$se<-(data$upper-data$lower)/1.96/2
 res <- rma(yi = data$effect, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and bmi")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM2.5 and bmi")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and bmi TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM2.5 and bmi TF")  
 
 #BMI-Z
 data <- filter(dat,exposure_window=='post',exposure=='pm25',outcome=='bmi_z')
@@ -299,14 +302,14 @@ summary(res); forest(res)
 
 
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM2.5 and bmi-z")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM2.5 and bmi-z")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "pm2.5 and bmi-z TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM2.5 and bmi-z TF")  
 
 
 
@@ -331,14 +334,14 @@ data$se<-(data$upper-data$lower)/1.96/2
 res <- rma(yi = data$effect, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM10 and BMI SMD")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM10 and BMI-Z")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "PM10 and BMI SMD TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM10 and BMI-Z TF")  
 
 #BMI-SMD
 data1 <- filter(dat,exposure_window=='post',exposure=='pm10',outcome=='bmi')
@@ -348,14 +351,14 @@ data$se<-(data$upper_smd-data$lower_smd)/1.96/2
 res <- rma(yi = data$effect_smd, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "PM10 and BMI SMD")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM10 and BMI SMD")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "PM10 and BMI SMD TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal PM10 and BMI SMD TF")  
 
 #no2~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #bmi
@@ -373,14 +376,14 @@ summary(res); forest(res)
 
 
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "NO2 and bmi-z")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal NO2 and bmi-z")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "no2 and bmi-z TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal NO2 and bmi-z TF")  
 
 #BMI-SMD
 data1 <- filter(dat,exposure_window=='post',exposure=='no2',outcome=='bmi')
@@ -390,14 +393,14 @@ data$se<-(data$upper_smd-data$lower_smd)/1.96/2
 res <- rma(yi = data$effect_smd, sei=data$se, method = "REML")
 summary(res); forest(res)
 #Funnel
-funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "no2 and BMI SMD")
+funnel(res, xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal NO2 and BMI SMD")
 #egger
 egger_test <- regtest(data$effect, data$se, model = "rma")
 print(egger_test)  
 
 tf_result <- trimfill(res)
 summary(tf_result) 
-funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "no2 and BMI SMD TF")  
+funnel(tf_result,xlab = "Effect Size", ylab = "Standard Error",main = "Postnatal NO2 and BMI SMD TF")  
 
 #nox~~~~~~~~~~~~~~
 #bmi-smd
@@ -428,6 +431,8 @@ summary(res); forest(res)
 
 
 ```{r, echo=TRUE, message=FALSE, warning=FALSE}
+
+
 #pm2.5~~~~~~~~~~~~~~~~~~~~~~
 data <- filter(dat,exposure_window=='pre',exposure=='pm25',outcome=='owob')
 log_or=log(data$effect)
@@ -441,7 +446,7 @@ forest(res)
 
 
 #Funnel
-funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "PM2.5 and OWOB")
+funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "Prenatal PM2.5 and OWOB")
 #egger
 egger_test <- regtest(res, model = "rma")
 print(egger_test)  
@@ -449,7 +454,7 @@ print(egger_test)
 tf_result <- trimfill(res)
 summary(tf_result) 
 paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
-funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "PM2.5 and OWOB TF")  
+funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "Prenatal PM2.5 and OWOB TF")  
 
 
 #no2
@@ -467,7 +472,7 @@ forest(res)
 
 
 #Funnel
-funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "no2 and OWOB")
+funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "Prenatal NO2 and OWOB")
 #egger
 egger_test <- regtest(res, model = "rma")
 print(egger_test)  
@@ -475,7 +480,7 @@ print(egger_test)
 tf_result <- trimfill(res)
 summary(tf_result) 
 paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
-funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "no2 and OWOB TF")  
+funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "Prenatal NO2 and OWOB TF")  
 
 
 ```
@@ -485,16 +490,6 @@ funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "no2 and OWOB 
 
 
 ```{r, echo=TRUE, message=FALSE, warning=FALSE}
-#pm1
-data <- filter(dat,exposure_window=='post',exposure=='pm1',outcome=='owob')
-log_or=log(data$effect)
-log_se<-(log(data$upper)-log(data$lower))/1.96/2
-res <- rma(yi = log_or, sei=log_se, method = "REML")
-res$I2
-paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
-res$pval
-forest(res)
-
 #pm2.5
 data <- filter(dat,exposure_window=='post',exposure=='pm25',outcome=='owob')
 log_or=log(data$effect)
@@ -506,10 +501,8 @@ paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',roun
 res$pval
 forest(res)
 
-
-
 #Funnel
-funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "PM2.5 and OWOB")
+funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "Postnatal PM2.5 and OWOB")
 #egger
 egger_test <- regtest(res, model = "rma")
 print(egger_test)  
@@ -517,31 +510,8 @@ print(egger_test)
 tf_result <- trimfill(res)
 summary(tf_result) 
 paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
-funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "PM2.5 and OWOB TF")  
+funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "Postnatal PM2.5 and OWOB TF")  
 
-
-
-#pm10
-data <- filter(dat,exposure_window=='post',exposure=='pm10',outcome=='owob')
-log_or=log(data$effect)
-log_se<-(log(data$upper)-log(data$lower))/1.96/2
-res <- rma(yi = log_or, sei=log_se, method = "REML")
-
-res$I2
-paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
-res$pval
-forest(res)
-
-#Funnel
-funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "PM10 and OWOB")
-#egger
-egger_test <- regtest(res, model = "rma")
-print(egger_test)  
-
-tf_result <- trimfill(res)
-summary(tf_result) 
-paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
-funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "PM10 and OWOB TF")  
 
 #no2
 data <- filter(dat,exposure_window=='post',exposure=='no2',outcome=='owob')
@@ -554,11 +524,8 @@ paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',roun
 res$pval
 forest(res)
 
-
-
-
 #Funnel
-funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "no2 and OWOB")
+funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "Postnatal NO2 and OWOB")
 #egger
 egger_test <- regtest(res, model = "rma")
 print(egger_test)  
@@ -566,52 +533,9 @@ print(egger_test)
 tf_result <- trimfill(res)
 summary(tf_result) 
 paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
-funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "no2 and OWOB TF")  
+funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "Postnatal NO2 and OWOB TF")  
 
 
-#co
-data <- filter(dat,exposure_window=='post',exposure=='co',outcome=='owob')
-log_or=log(data$effect)
-log_se<-(log(data$upper)-log(data$lower))/1.96/2
-res <- rma(yi = log_or, sei=log_se, method = "REML")
-
-res$I2
-paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
-res$pval
-forest(res)
-
-#so2
-data <- filter(dat,exposure_window=='post',exposure=='so2',outcome=='owob')
-log_or=log(data$effect)
-log_se<-(log(data$upper)-log(data$lower))/1.96/2
-res <- rma(yi = log_or, sei=log_se, method = "REML")
-
-res$I2
-paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
-res$pval
-forest(res)
-
-#o3
-data <- filter(dat,exposure_window=='post',exposure=='o3',outcome=='owob')
-log_or=log(data$effect)
-log_se<-(log(data$upper)-log(data$lower))/1.96/2
-res <- rma(yi = log_or, sei=log_se, method = "REML")
-
-res$I2
-paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
-res$pval
-forest(res)
-
-#Funnel
-funnel(res, xlab = "Log(RR)", ylab = "Standard Error",main = "O3 and OWOB")
-#egger
-egger_test <- regtest(res, model = "rma")
-print(egger_test)  
-
-tf_result <- trimfill(res)
-summary(tf_result) 
-paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
-funnel(tf_result,xlab = "Log(RR)", ylab = "Standard Error",main = "O3 and OWOB TF")  
 
 ```
 
@@ -659,22 +583,18 @@ res <- rma(yi = log_or, sei = log_se, mods = ~ nos * exposure_window, method = "
 summary(res)
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 
+
 #no2 and owob
 mydata <- subset(dat, subset = outcome == "owob" & exposure == "no2")
-mydata$country <- as.factor(mydata$country)
 mydata$exposure_window <- as.factor(mydata$exposure_window)
 mydata$log_or=log(mydata$effect)
 mydata$log_se<-(log(mydata$upper)-log(mydata$lower))/1.96/2
-res <- rma(yi = log_or, sei = log_se, mods = ~ country * exposure_window, method = "REML", data = mydata)
-summary(res)
-paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res <- rma(yi = log_or, sei = log_se, mods = ~ year * exposure_window, method = "REML", data = mydata)
 summary(res)
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res <- rma(yi = log_or, sei = log_se, mods = ~ nos * exposure_window, method = "REML", data = mydata)
 summary(res)
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
-
 
 ```
 
@@ -683,8 +603,10 @@ paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',roun
 
 
 ```{r, echo=TRUE, message=FALSE, warning=FALSE}
+
 #who definition
-dat <- read_excel("data/Study_data.xlsx")
+dat <- read_excel("data/Study_data.xlsx")%>%
+  filter(type=='rr')
 dat<-filter(dat,definition==1)
 #owob-prenatal
 #pm2.5
@@ -742,10 +664,18 @@ paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',roun
 res$pval
 forest(res)
 
-#iotf~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-dat <- read_excel("data/Study_data.xlsx")
-dat<-filter(dat,definition==2)
-#pm1
+
+```
+
+
+## Analysis of OWOB for studies with HR
+
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+dat <- read_excel("data/Study_data.xlsx")%>%
+  filter(type=='hr')
+
+#post pm1
 data <- filter(dat,exposure_window=='post',exposure=='pm1',outcome=='owob')
 log_or=log(data$effect)
 log_se<-(log(data$upper)-log(data$lower))/1.96/2
@@ -754,62 +684,110 @@ res$I2
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res$pval
 forest(res)
-#pm2.5
+
+#POST pm2.5
 data <- filter(dat,exposure_window=='post',exposure=='pm25',outcome=='owob')
 log_or=log(data$effect)
 log_se<-(log(data$upper)-log(data$lower))/1.96/2
 res <- rma(yi = log_or, sei=log_se, method = "REML")
+
 res$I2
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res$pval
 forest(res)
-#pm10
+
+#Funnel
+funnel(res, xlab = "Log(HR)", ylab = "Standard Error",main = "Postnatal PM2.5 and OWOB")
+#egger
+egger_test <- regtest(res, model = "rma")
+print(egger_test)  
+
+tf_result <- trimfill(res)
+summary(tf_result) 
+paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
+funnel(tf_result,xlab = "Log(HR)", ylab = "Standard Error",main = "Postnatal PM2.5 and OWOB TF")  
+
+#POST pm10
 data <- filter(dat,exposure_window=='post',exposure=='pm10',outcome=='owob')
 log_or=log(data$effect)
 log_se<-(log(data$upper)-log(data$lower))/1.96/2
 res <- rma(yi = log_or, sei=log_se, method = "REML")
+
 res$I2
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res$pval
 forest(res)
-#no2
+
+#Funnel
+funnel(res, xlab = "Log(HR)", ylab = "Standard Error",main = "Postnatal PM10 and OWOB")
+#egger
+egger_test <- regtest(res, model = "rma")
+print(egger_test)  
+
+tf_result <- trimfill(res)
+summary(tf_result) 
+paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
+funnel(tf_result,xlab = "Log(HR)", ylab = "Standard Error",main = "Postnatal PM10 and OWOB TF")  
+
+
+#POST no2
 data <- filter(dat,exposure_window=='post',exposure=='no2',outcome=='owob')
 log_or=log(data$effect)
 log_se<-(log(data$upper)-log(data$lower))/1.96/2
 res <- rma(yi = log_or, sei=log_se, method = "REML")
+
 res$I2
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res$pval
 forest(res)
-#co
+
+#Funnel
+funnel(res, xlab = "Log(HR)", ylab = "Standard Error",main = "Postnatal NO2 and OWOB")
+#egger
+egger_test <- regtest(res, model = "rma")
+print(egger_test)  
+
+tf_result <- trimfill(res)
+summary(tf_result) 
+paste0(round(exp(tf_result$beta),digits=3),'(',round(exp(tf_result$ci.lb),digits=3),',',round(exp(tf_result$ci.ub),digits=3),')')
+funnel(tf_result,xlab = "Log(HR)", ylab = "Standard Error",main = "Postnatal NO2 and OWOB TF")  
+
+
+
+#post co
 data <- filter(dat,exposure_window=='post',exposure=='co',outcome=='owob')
 log_or=log(data$effect)
 log_se<-(log(data$upper)-log(data$lower))/1.96/2
 res <- rma(yi = log_or, sei=log_se, method = "REML")
+
 res$I2
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res$pval
 forest(res)
 
-#so2
+#post so2
 data <- filter(dat,exposure_window=='post',exposure=='so2',outcome=='owob')
 log_or=log(data$effect)
 log_se<-(log(data$upper)-log(data$lower))/1.96/2
 res <- rma(yi = log_or, sei=log_se, method = "REML")
+
 res$I2
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res$pval
 forest(res)
 
-#o3
+#post o3
 data <- filter(dat,exposure_window=='post',exposure=='o3',outcome=='owob')
 log_or=log(data$effect)
 log_se<-(log(data$upper)-log(data$lower))/1.96/2
 res <- rma(yi = log_or, sei=log_se, method = "REML")
+
 res$I2
 paste0(round(exp(res$beta),digits=3),'(',round(exp(res$ci.lb),digits=3),',',round(exp(res$ci.ub),digits=3),')')
 res$pval
 forest(res)
+
+
 ```
 
 
